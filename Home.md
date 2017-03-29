@@ -36,3 +36,25 @@ test-boot-web-04
 ↓
 
 ```
+
+
+test-boot-web-05
+------------------
+
+* th:fragmnetを使って入力フォームを部品化した例。th:fragmentの一部を可変にしたので、同じ部品にパラメータを渡して別々のフォームを作成することができる。
+```
+<!-- 部品 -->
+<div th:fragment="my_text_field(field_name,field_id,place_holder)">
+  <div class="ui labeled input"><div class="ui label" th:text="${field_name}">Field Name</div>
+    <input type="text" th:field="*{myMap[__${field_id}__]}"  th:placeholder="${place_holder}"></input>
+  </div>
+</div>
+
+<!-- 呼び出し -->
+<div th:replace="simple/05-enquiry-sample-parts :: my_text_field ('証券番号','policyNo','SK001')"></div>
+
+<!-- レンダリング結果 -->
+  <div class="ui labeled input"><div class="ui label">証券番号</div>
+    <input type="text" placeholder="SK001" id="myMappolicyNo" name="myMap[policyNo]" value="" />
+  </div>
+```
